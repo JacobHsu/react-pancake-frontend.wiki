@@ -37,6 +37,9 @@ views\Info\components\InfoNav\index.tsx
 ```js
 const InfoNav = () => {
 const isPools = router.asPath === '/info/pools'
+ <ButtonMenuItem as={NextLinkFromReactRouter} to="/info">
+    {t('Overview')}
+ </ButtonMenuItem>
  <ButtonMenuItem as={NextLinkFromReactRouter} to="/info/pools">
     {t('Pools')}
  </ButtonMenuItem>
@@ -51,6 +54,16 @@ async rewrites() {
         source: '/info/pool/:address',
         destination: '/info/pools/:address',
       },
+```
+
+src\pages\info\index.tsx
+
+```js
+import Overview from 'views/Info/Overview'
+
+const InfoPage = () => {
+  return <Overview />
+}
 ```
 
 src\pages\info\pools\index.tsx

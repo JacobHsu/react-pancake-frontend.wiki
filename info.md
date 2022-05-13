@@ -2,13 +2,13 @@ next/router
 
 src\components\Menu\index.tsx
 
-``js
+```js
 import { useRouter } from 'next/router'
 import { useMenuItems } from './hooks/useMenuItems'
 
  const menuItems = useMenuItems()
  const activeMenuItem = getActiveMenuItem({ menuConfig: menuItems, pathname })
-``
+```
 
 components\Menu\hooks\useMenuItems.ts
 
@@ -40,6 +40,17 @@ const isPools = router.asPath === '/info/pools'
  <ButtonMenuItem as={NextLinkFromReactRouter} to="/info/pools">
     {t('Pools')}
  </ButtonMenuItem>
+```
+
+next.config.js
+
+```js
+async rewrites() {
+  return [
+      {
+        source: '/info/pool/:address',
+        destination: '/info/pools/:address',
+      },
 ```
 
 src\pages\info\pools\index.tsx

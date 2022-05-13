@@ -1,0 +1,52 @@
+next/router
+
+src\components\Menu\index.tsx
+
+``js
+import { useRouter } from 'next/router'
+import { useMenuItems } from './hooks/useMenuItems'
+
+ const menuItems = useMenuItems()
+ const activeMenuItem = getActiveMenuItem({ menuConfig: menuItems, pathname })
+``
+
+components\Menu\hooks\useMenuItems.ts
+
+```js
+import config, { ConfigMenuItemsType } from '../config/config'
+  const menuItems = useMemo(() => {
+    return config(t, languageCode)
+  }, [t, languageCode])
+return menuItems.map((item) => {
+```
+
+src\components\Menu\config\config.ts
+
+```js
+  {
+    href: '/info',
+    items: [
+      {
+        label: t('Info'),
+        href: '/info',
+      },
+```
+
+views\Info\components\InfoNav\index.tsx
+
+```js
+const InfoNav = () => {
+const isPools = router.asPath === '/info/pools'
+ <ButtonMenuItem as={NextLinkFromReactRouter} to="/info/pools">
+    {t('Pools')}
+ </ButtonMenuItem>
+```
+
+src\pages\info\pools\index.tsx
+
+```js
+import Pools from 'views/Info/Pools'
+const InfoPoolsPage = () => {
+  return <Pools />
+}
+```
